@@ -1,0 +1,1444 @@
+++++++++++++ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                                 Docker installation process on RHEL 8.8          
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+✅ Steps to Install container-selinux Correctly
+Disable the default container-tools module
+This removes the conflicting module stream:
+
+
+sudo dnf module disable -y container-tools
+
+Enable the 2.0 stream of container-tools
+This installs a proper container-selinux package:
+
+sudo dnf module enable -y container-tools:2.0
+
+
+sudo dnf clean metadata
+
+sudo dnf install -y container-selinux
+
+🔧 Then install Docker CE
+Once the SELinux package is in place:
+
+
+sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+
+sudo dnf install -y docker-ce docker-ce-cli containerd.io
+
+sudo systemctl enable --now docker
+
+docker --version       >>>>>check docker version
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                       Installation completed
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+machine ip:-	
+	
+172.16.33.51
+172.16.33.52
+
+
+Docker tutorial by Train with Shubham
+
+https://www.youtube.com/watch?v=9bSbNNH4Nqw
+
+GitHub:-https://github.com/jenkins-docs/simple-java-maven-app >>> 
+
+https://github.com/LondheShubham153/simple-java-docker/tree/main
+
+https://github.com/LondheShubham153 >>>>all project is available in github
+
+
+
+C:\Users\Satyendra\Downloads>ssh -i "docker_10_feb.pem" ubuntu@ec2-44-220-139-114.compute-1.amazonaws.com
+
+sudo apt-get update
+
+sudo apt-get install docker.io -y
+
+ubuntu@ip-172-31-22-93:~$ sudo systemctl status docker
+
+ubuntu@ip-172-31-22-93:~$ docker --version
+Docker version 26.1.3, build 26.1.3-0ubuntu1~24.04.1
+
+ubuntu@ip-172-31-22-93:~$ whoami
+ubuntu
+ubuntu@ip-172-31-22-93:~$ sudo usermod -aG docker $USER
+
+ubuntu@ip-172-31-22-93:~$ newgrp docker
+
+ubuntu@ip-172-31-22-93:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+++++Docker lab start++++
+
+https://github.com/LondheShubham153       >>>>git hub link
+
+https://hub.docker.com/   >>>>>docker hub login
+satyendra841(satyendra.arya1989@gmail.com)
+Aryan@2025
+
+ubuntu@ip-172-31-22-93:~$ docker login
+satyendra841
+Aryan@2025
+
+ubuntu@ip-172-31-22-93:~$ docker pull hello-world
+
+ubuntu@ip-172-31-22-93:~$ docker pull mysql
+
+ubuntu@ip-172-31-22-93:~$ docker images
+
+REPOSITORY    TAG       IMAGE ID       CREATED       SIZE
+mysql         latest    5568fddd4f66   6 weeks ago   797MB
+hello-world   latest    74cc54e27dc4   6 weeks ago   10.1kB
+
+ubuntu@ip-172-31-22-93:~$ docker run hello-world    >>>make container
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+ubuntu@ip-172-31-22-93:~$ docker run -e MYSQL_ROOT_PASSWORD=root MySQL
+
+ubuntu@ip-172-31-22-93:~$ docker stop 0aad578c01db
+0aad578c01db
+
+ubuntu@ip-172-31-22-93:~$ docker ps
+
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+ubuntu@ip-172-31-22-93:~$ docker images
+
+REPOSITORY    TAG       IMAGE ID       CREATED       SIZE
+mysql         latest    5568fddd4f66   6 weeks ago   797MB
+hello-world   latest    74cc54e27dc4   6 weeks ago   10.1kB
+
+ubuntu@ip-172-31-22-93:~$ docker run -d -e MYSQL_ROOT_PASSWORD=root MySQL   >>>(-d) can be used in detech mode
+8a37b9ad6c5d2d558be5b102bd46c4a545ca24bece8028f1e7490b7ecc1bd351
+
+ubuntu@ip-172-31-22-93:~$ docker run -d -e MYSQL_ROOT_PASSWORD=root --name mysql-container mysql:latest
+
+d1ed24ae614c8a4c58fd628bc76a3d213b29e007b36af978355e2eca4c7d402e
+ubuntu@ip-172-31-22-93:~$
+
+
++++++simple java project +++++++++++++
+
+https://github.com/jenkins-docs/simple-java-maven-app >>> 
+
+https://github.com/LondheShubham153/simple-java-docker/tree/main
+
+ubuntu@ip-172-31-22-93:~$ mkdir projects
+
+ubuntu@ip-172-31-22-93:~$ ls
+
+projects
+ubuntu@ip-172-31-22-93:~$ cd projects/
+
+ubuntu@ip-172-31-22-93:~/projects$ git clone https://github.com/LondheShubham153/simple-java-docker.git    >>>>>make clone 
+Cloning into 'simple-java-docker'...
+remote: Enumerating objects: 13, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (4/4), done.
+remote: Total 13 (delta 0), reused 0 (delta 0), pack-reused 9 (from 1)
+Receiving objects: 100% (13/13), done.
+
+ubuntu@ip-172-31-22-93:~/projects$
+ubuntu@ip-172-31-22-93:~$ cd projects/
+ubuntu@ip-172-31-22-93:~/projects$ ls
+simple-java-docker
+
+ubuntu@ip-172-31-22-93:~/projects$ cd simple-java-docker/
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ ll
+total 24
+drwxrwxr-x 4 ubuntu ubuntu 4096 Mar 10 11:01 ./
+drwxrwxr-x 3 ubuntu ubuntu 4096 Mar 10 11:01 ../
+drwxrwxr-x 8 ubuntu ubuntu 4096 Mar 10 11:01 .git/
+-rw-rw-r-- 1 ubuntu ubuntu  416 Mar 10 11:01 Dockerfile
+-rw-rw-r-- 1 ubuntu ubuntu   60 Mar 10 11:01 README.md
+drwxrwxr-x 2 ubuntu ubuntu 4096 Mar 10 11:01 src/
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ ls
+Dockerfile  README.md  src
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ rm -v Dockerfile
+removed 'Dockerfile'
+
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ vim Dockerfile
+
+#pull a base image which gives all required tools and libraries
+FROM openjdk:17-jdk-alpine
+
+#create a folder where the app code will be stored
+WORKDIR /app
+
+#copy the source code from your HOST machine to your computer
+COPY src/Main.java /app/Main.java
+
+#compile the application code
+RUN javac Main.java
+
+#run the application
+CMD ["java" ,"Main"] 
+
+:wq
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ docker build -t java-app .   >>>Dockerfile to create image
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ docker images
+REPOSITORY    TAG             IMAGE ID       CREATED         SIZE
+java-app      latest          986e4daea607   3 minutes ago   326MB
+mysql         latest          5568fddd4f66   6 weeks ago     797MB
+hello-world   latest          74cc54e27dc4   6 weeks ago     10.1kB
+openjdk       17-jdk-alpine   264c9bdce361   3 years ago     326MB
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ docker run java-app    >>>>make container
+Hello, Docker! Current date: Mon Mar 10 11:54:22 GMT 2025
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ vim src/Main.java   >>>>
+import java.util.Date;
+
+public class Main {
+    public static void main(String[] args) {
+        Date currentDate = new Date();
+        System.out.println("Hello, Dosto! Subscribe kar lo, Current date: " + currentDate);
+    }
+}
+
+:wq!
+
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ cat src/Main.java
+import java.util.Date;
+
+public class Main {
+    public static void main(String[] args) {
+        Date currentDate = new Date();
+        System.out.println("Hello, Dosto! Subscribe kar lo, Current date: " + currentDate);
+    }
+}
+
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ docker build -t java-app .     >>>>image file update using dot symbol(.)
+
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon   68.1kB
+Step 1/5 : FROM openjdk:17-jdk-alpine
+ ---> 264c9bdce361
+Step 2/5 : WORKDIR /app
+ ---> Using cache
+ ---> 630c752184d9
+Step 3/5 : COPY src/Main.java /app/Main.java
+ ---> be938f0ede4b
+Step 4/5 : RUN javac Main.java
+ ---> Running in a05cd0fc3b2f
+ ---> Removed intermediate container a05cd0fc3b2f
+ ---> d28b2c1aff07
+Step 5/5 : CMD ["java" ,"Main"]
+ ---> Running in 03a9d4431561
+ ---> Removed intermediate container 03a9d4431561
+ ---> cfc4361f4874
+Successfully built cfc4361f4874
+Successfully tagged java-app:latest
+
+ubuntu@ip-172-31-22-93:~/projects/simple-java-docker$ docker run java-app      >>>>to make image to container
+
+Hello, Dosto! Subscribe kar lo, Current date: Mon Mar 10 12:06:28 GMT 2025
+
+
++++++PYTHON PROJECT>>>>>>>
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Repository link :-https:https://www.youtube.com/watch?v=9bSbNNH4Nqw      select folder  (flask-app-ecs)
+
+
+ubuntu@ip-172-31-22-93:~/projects$ git clone https://github.com/LondheShubham153/flask-app-ecs.git
+
+Cloning into 'flask-app-ecs'...
+remote: Enumerating objects: 18, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 18 (delta 1), reused 1 (delta 1), pack-reused 14 (from 2)
+Receiving objects: 100% (18/18), done.
+Resolving deltas: 100% (2/2), done.
+
+ubuntu@ip-172-31-22-93:~/projects$ ls   >>>check folder that you have make clone
+flask-app-ecs  simple-java-docker
+
+ubuntu@ip-172-31-22-93:~/projects$ cd flask-app-ecs/
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ ls
+
+Dockerfile  Dockerfile-multi  README.md  app.py  requirements.txt  run.py
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ rm -v Dockerfile   >>>>First Remove docker file after that you have to create a own dockerfile
+removed 'Dockerfile'
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ vim Dockerfile   >>>make docker file
+
+FROM python:3.7    >>>>   leftout the base image from the internet ( jo developer 
+
+WORKDIR /app     >>>aap name k directory create kr lenge
+
+COPY . .     >>>>code ko copy kr lenge local se ya host machine se container k under
+
+RUN pip install -r requirements.txt    >>>>software ko install karne k ley us k command type kr denge
+
+ENTRYPOINT ["python","run.py" ]
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker build -t flask-app .   >>>> flask-app . Docker file se image ko build karna  (flask-app particular port pr chalta hai)
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker run -d -p 80:80 flask-app   >>>-d ka use background me run karne k ley , -p(port) first host port:second container ka port hota hai
+bc9932d3ea40515fbe4c25339ace87e33bbda0ffd5c9caab83cecc8afeb897ac
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker logs bc9932d3ea40  >>>>> checked docker logs
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://172.17.0.2:80
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 126-147-322
+
+http://100.25.217.68/   >>> fisrt edit security group then add port 80 in inbound rule after that browse instance ipv4 ip. 
+http://100.25.217.68/health >>server is up and running
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker ps  >>>>check container id
+
+CONTAINER ID   IMAGE       COMMAND           CREATED          STATUS          PORTS                               NAMES
+bc9932d3ea40   flask-app   "python run.py"   35 minutes ago   Up 35 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   tender_benz
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker log bc9932d3ea40
+docker: 'log' is not a docker command.
+See 'docker --help'
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker logs bc9932d3ea40  >>>>check container status
+
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://172.17.0.2:80
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 126-147-322
+202.176.2.242 - - [13/Mar/2025 05:55:03] "GET / HTTP/1.1" 200 -
+202.176.2.242 - - [13/Mar/2025 05:55:03] "GET /favicon.ico HTTP/1.1" 404 -
+3.81.158.177 - - [13/Mar/2025 06:07:15] "GET / HTTP/1.1" 200 -
+202.176.2.242 - - [13/Mar/2025 06:09:02] "GET /health HTTP/1.1" 200 -
+
+open browser put instance public ip (98.81.88.27) and (98.81.88.27/health)
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker attach 74a4c5bb1746    >>>>check live running status
+
+202.176.2.242 - - [18/Mar/2025 11:40:05] "GET /health HTTP/1.1" 200 -
+202.176.2.242 - - [18/Mar/2025 11:40:17] "GET / HTTP/1.1" 200 -
+202.176.2.242 - - [18/Mar/2025 11:40:31] "GET /service HTTP/1.1" 404 -
+
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker stop 74a4c5bb1746    >>>>stop container
+74a4c5bb1746
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker start 74a4c5bb1746   >>>start container
+74a4c5bb1746
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker pull MySQL
+
+Using default tag: latest
+latest: Pulling from library/mysql
+804bb8ae89de: Pull complete
+1b515e7ceb69: Pull complete
+eaa11c0a9f08: Pull complete
+8d18181893b8: Pull complete
+e0a910cc8604: Pull complete
+bc0c792ca096: Pull complete
+8d73d2a73425: Pull complete
+4a7e00d873b9: Pull complete
+27a2553d6a80: Pull complete
+69e76254f502: Pull complete
+Digest: sha256:9b9d0aab4860798acff13d2a0ece3bc26639fe18b83fa5cd3e3d0e16b3ed05dd
+Status: Downloaded newer image for mysql:latest
+docker.io/library/mysql:latest
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker ps -a   >>>>show all container
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker ps
+
+CONTAINER ID   IMAGE       COMMAND           CREATED          STATUS         PORTS                               NAMES
+74a4c5bb1746   flask-app   "python run.py"   19 minutes ago   Up 4 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   priceless_shockley
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker run -d -e MYSQL_ROOT_PASSWORD=secret mysql
+9b72a9dfe45aa364d79d0254718cd8cb9966ba704e552c784afafa5f2872cb06
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker ps
+
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS         PORTS                               NAMES
+9b72a9dfe45a   mysql       "docker-entrypoint.s…"   10 seconds ago   Up 9 seconds   3306/tcp, 33060/tcp                 intelligent_leakey
+74a4c5bb1746   flask-app   "python run.py"          20 minutes ago   Up 5 minutes   0.0.0.0:80->80/tcp, :::80->80/tcp   priceless_shockley
+
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker stop 9b72a9dfe45a & docker rm 9b72a9dfe45a    >>>>stop and delete docker container
+[1] 1422
+9b72a9dfe45a
+9b72a9dfe45a
+[1]+  Done                    docker stop 9b72a9dfe45a
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker network create two-tier -d bridge   >>>> -d (drivers) network create karenge uska driver bridge name se hoga
+5d7101c0d58420a7667f3cac73d861fac3b94de6dffe15bb80e60e1a0e91467f
+
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker run -d --name mysql --network two-tier -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=devops MySQL    >>>-e (environment variable)
+39e06fb70b9bd05bcd79e42ef4caf4231c56cc837a4b1123f4f545c7a0f79991
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker network ls
+
+NETWORK ID     NAME       DRIVER    SCOPE
+08f568bc527d   bridge     bridge    local
+f57fc0a711fa   host       host      local
+7c1c008625a3   none       null      local
+5d7101c0d584   two-tier   bridge    local
+
+DOCKER TWO TIER PROJECT:-
+NOTE:- DO CONTAINER KO AAPS ME EK HE DOCKER NETWORK SE CONNECT KARANA 
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker network inspect two-tier
+[
+    {
+        "Name": "two-tier",
+        "Id": "5d7101c0d58420a7667f3cac73d861fac3b94de6dffe15bb80e60e1a0e91467f",
+        "Created": "2025-03-19T06:19:25.390652294Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "39e06fb70b9bd05bcd79e42ef4caf4231c56cc837a4b1123f4f545c7a0f79991": {
+                "Name": "mysql",
+                "EndpointID": "7dfad1add7f452e7d0262eb07b1e5ab2fa5a6211603920eca1b08139909cc058",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {}
+    }
+]
+
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker run -d -p 5000:5000 -e MYSQL_HOST=funny_turing -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_DB=devops two-tier-backend:latest
+
+++++++++++PROJECT:-two-tier-flask-app>>>>>>>>>>>>>
+
+project link:-https://github.com/LondheShubham153/two-tier-flask-app
+
+ubuntu@ip-172-31-22-93:~/projects$ git clone https://github.com/LondheShubham153/two-tier-flask-app.git
+
+Cloning into 'two-tier-flask-app'...
+remote: Enumerating objects: 451, done.
+remote: Counting objects: 100% (28/28), done.
+remote: Compressing objects: 100% (14/14), done.
+remote: Total 451 (delta 24), reused 14 (delta 14), pack-reused 423 (from 2)
+Receiving objects: 100% (451/451), 115.54 KiB | 12.84 MiB/s, done.
+Resolving deltas: 100% (221/221), done.
+
+ubuntu@ip-172-31-22-93:~/projects$ ls
+flask-app-ecs  simple-java-docker  two-tier-flask-app
+
+ubuntu@ip-172-31-22-93:~/projects$ cd two-tier-flask-app/
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ ls
+
+Dockerfile  Dockerfile-multistage  Jenkinsfile  Makefile  README.md  app.py  docker-compose.yml  dummy.txt  eks-manifests  k8s  message.sql  requirements.txt  templates
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ cat app.py                          
+import os
+from flask import Flask, render_template, request, redirect, url_for, jsonify
+from flask_mysqldb import MySQL
+
+app = Flask(__name__)
+
+# Configure MySQL from environment variables
+app.config['MYSQL_HOST'] = os.environ.get('MYSQL_HOST', 'localhost')
+app.config['MYSQL_USER'] = os.environ.get('MYSQL_USER', 'default_user')
+app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD', 'default_password')
+app.config['MYSQL_DB'] = os.environ.get('MYSQL_DB', 'default_db')
+
+# Initialize MySQL
+mysql = MySQL(app)
+
+def init_db():
+    with app.app_context():
+        cur = mysql.connection.cursor()
+        cur.execute('''
+        CREATE TABLE IF NOT EXISTS messages (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            message TEXT
+        );
+        ''')
+        mysql.connection.commit()
+        cur.close()
+
+@app.route('/')
+def hello():
+    cur = mysql.connection.cursor()
+    cur.execute('SELECT message FROM messages')
+    messages = cur.fetchall()
+    cur.close()
+    return render_template('index.html', messages=messages)
+
+@app.route('/submit', methods=['POST'])
+def submit():
+    new_message = request.form.get('new_message')
+    cur = mysql.connection.cursor()
+    cur.execute('INSERT INTO messages (message) VALUES (%s)', [new_message])
+    mysql.connection.commit()
+    cur.close()
+    return jsonify({'message': new_message})
+
+if __name__ == '__main__':
+    init_db()
+    app.run(host='0.0.0.0', port=5000, debug=True)
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ ls
+
+Dockerfile  Dockerfile-multistage  Jenkinsfile  Makefile  README.md  app.py  docker-compose.yml  dummy.txt  eks-manifests  k8s  message.sql  requirements.txt  templates
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker build -t two-tier-backend .        >>>>docker build command se image banti hai
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker ps
+
+CONTAINER ID   IMAGE     COMMAND                  CREATED        STATUS        PORTS                 NAMES
+39e06fb70b9b   mysql     "docker-entrypoint.s…"   24 hours ago   Up 24 hours   3306/tcp, 33060/tcp   MySQL
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker images
+
+REPOSITORY         TAG             IMAGE ID       CREATED         SIZE
+two-tier-backend   latest          21a08dba870e   3 minutes ago   391MB
+flask-app          latest          9136262aca4f   7 days ago      1.01GB
+java-app           latest          cfc4361f4874   9 days ago      326MB
+<none>             <none>          986e4daea607   9 days ago      326MB
+mysql              latest          fa262c3a6564   8 weeks ago     797MB
+mysql              <none>          5568fddd4f66   8 weeks ago     797MB
+hello-world        latest          74cc54e27dc4   8 weeks ago     10.1kB
+python             3.9-slim        bea3dea87178   3 months ago    126MB
+python             3.7             16d93ae3411b   20 months ago   994MB
+openjdk            17-jdk-alpine   264c9bdce361   3 years ago     326MB
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker run -d -p 5000:5000 -e MYSQL_HOST=mysql -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_DB=devops two-tier-backend:latest
+b750797cf83be73fa4f1e5e0c66c5fbff4463dc009b095248bb7254a4f1735c6
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker ps -a   >>>>check all running and kill container
+
+CONTAINER ID   IMAGE                     COMMAND                  CREATED              STATUS                          PORTS                 NAMES
+b750797cf83b   two-tier-backend:latest   "python app.py"          About a minute ago   Exited (1) About a minute ago                         awesome_leavitt
+39e06fb70b9b   mysql                     "docker-entrypoint.s…"   24 hours ago         Up 24 hours                     3306/tcp, 33060/tcp   mysql
+74a4c5bb1746   flask-app                 "python run.py"          43 hours ago         Exited (0) 42 hours ago                               priceless_shockley
+bc9932d3ea40   flask-app                 "python run.py"          7 days ago           Exited (128) 4 days ago                               tender_benz
+3b0e84c82055   java-app                  "java Main"              9 days ago           Exited (0) 9 days ago                                 intelligent_mendeleev
+767ebed34426   java-app                  "java Main"              9 days ago           Exited (0) 9 days ago                                 elated_raman
+12562c1b2557   986e4daea607              "java Main"              9 days ago           Exited (0) 9 days ago                                 adoring_dewdney
+d1ed24ae614c   5568fddd4f66              "docker-entrypoint.s…"   9 days ago           Exited (255) 9 days ago         3306/tcp, 33060/tcp   mysql-container
+8a37b9ad6c5d   5568fddd4f66              "docker-entrypoint.s…"   9 days ago           Exited (255) 9 days ago         3306/tcp, 33060/tcp   pedantic_hawking
+0aad578c01db   5568fddd4f66              "docker-entrypoint.s…"   9 days ago           Exited (0) 9 days ago                                 modest_yonath
+ac59ded2c7fd   5568fddd4f66              "docker-entrypoint.s…"   9 days ago           Exited (1) 9 days ago                                 modest_robinson
+4cebcc75843e   hello-world               "/hello"                 10 days ago          Exited (0) 10 days ago                                brave_cori
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker logs b750797cf83b   >>>check container logs
+
+Traceback (most recent call last):
+  File "/app/app.py", line 46, in <module>
+    init_db()
+  File "/app/app.py", line 18, in init_db
+    cur = mysql.connection.cursor()
+  File "/usr/local/lib/python3.9/site-packages/flask_mysqldb/__init__.py", line 94, in connection
+    ctx.mysql_db = self.connect
+  File "/usr/local/lib/python3.9/site-packages/flask_mysqldb/__init__.py", line 81, in connect
+    return MySQLdb.connect(**kwargs)
+  File "/usr/local/lib/python3.9/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/usr/local/lib/python3.9/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+MySQLdb.OperationalError: (2005, "Unknown server host 'mysql' (-2)")
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker run -d -p 5000:5000 -e MYSQL_HOST=funny_turing -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_DB=devops two-tier-backend:latest
+495981b28bd1b6be4cb2c1c7f7480fc1a5973b596477ae78fb91994f0b01328a
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker stop 39e06fb70b9b & docker rm 39e06fb70b9b    >>>>>>>>>>docker k container ko stop or remove karne k ley
+[1] 7965
+Error response from daemon: cannot remove container "/mysql": container is running: stop the container before removing or force remove
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ 39e06fb70b9b
+
+[1]+  Done                    docker stop 39e06fb70b9b
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker network create two-tier -d bridge    >>>ek network create karunga two-tier name se
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker network create two-tier -d bridge
+
+Error response from daemon: network with name two-tier already exists
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker run -d --name mysql --network two-tier -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=devops MySQL
+
+docker: Error response from daemon: Conflict. The container name "/mysql" is already in use by container "39e06fb70b9bd05bcd79e42ef4caf4231c56cc837a4b1123f4f545c7a0f79991". You have to remove (or rename) that container to be able to reuse that name.
+See 'docker run --help'.
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker run -d -p 5000:5000 --network two-tier -e MYSQL_HOST=mysql -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_DB=devops two-tier-backend:latest
+
+8ea5b8845e54d393980de0ae8db09e0482c57c7f4af99a1afbf9917d4d0952ef
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker logs 39e06fb70b9b    >>>check container logs
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker network ls   >>>>check network connection
+NETWORK ID     NAME       DRIVER    SCOPE
+08f568bc527d   bridge     bridge    local
+f57fc0a711fa   host       host      local
+7c1c008625a3   none       null      local
+5d7101c0d584   two-tier   bridge    local
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker network inspect two-tier  >>>is network k under do container chal rahe hai
+
+edit aws instance inbound rule the add port no 5000 custom anywhere
+
+http://98.84.130.116:5000/  
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker exec -it dd bash
+
+bash-5.1# mysql -u root -p
+Enter password:root
+use database devops;
+show databases;
+use databases
+select * from messages;
+
+
+
+
+MODULE 7:-Docker volumes and storage
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker restart 39e06fb70b9b   >>>container restart command
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker exec -it 39e06fb70b9b dd bash
+
+bash-5.1# mysql -u root -proot
+
+use devops
+select * from messages;
+exit
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker stop 39e06fb70b9b && docker rm 39e06fb70b9b
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker restart 39e06fb70b9b   >>>container restart command 
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker volume ls
+DRIVER    VOLUME NAME
+local     066810e0ba80a1e16ef7cfe9a37c90ad947f945054229150a35c435b30a7c241
+local     a4a64d3c979ce43336c9cf36261eb78f925f1bceae7e889dab24e2c268e27d65
+local     b637898c51676ffd772d88e1bcfbdb1f3a3725cf86b5dc3c469327f37f3083a4
+local     bd2a7b1013ecd2153e66209989e76e1c8a65e903f4dbd9d2e85666879cfccc18
+local     c1978fe79b140c7f24b5271fcb2acbec947ca507d6efc1446b8cbad72cb67f06
+local     ddcf3701d0c0ec9041c1d2754a64ddd36fe2e7fde7f8e6eb71d76c8537206525
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker volume create mysql-data
+mysql-data
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker inspect mysql-data
+[
+    {
+        "CreatedAt": "2025-03-20T11:34:26Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/mysql-data/_data",
+        "Name": "mysql-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker stop 39e06fb70b9b && docker rm 39e06fb70b9b
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker run -d --name mysql --network two-tier -v mysql-data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=devops mysql
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker ps     >>>>show container
+
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                 NAMES
+be9b9ebd91c4   mysql     "docker-entrypoint.s…"   33 minutes ago   Up 33 minutes   3306/tcp, 33060/tcp   mysql
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker restart be9b9ebd91c4
+be9b9ebd91c4
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker stop be9b9ebd91c4 && docker rm be9b9ebd91c4
+be9b9ebd91c4
+be9b9ebd91c4
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker volume inspect mysql-data
+[
+    {
+        "CreatedAt": "2025-03-20T11:34:26Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/mysql-data/_data",    >>>>goes to this path
+        "Name": "mysql-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ sudo su
+
+root@ip-172-31-22-93:/home/ubuntu/projects/two-tier-flask-app# cd /var/lib/docker/volumes/mysql-data/_data
+
+root@ip-172-31-22-93:/var/lib/docker/volumes/mysql-data/_data# ls
+'#ib_16384_0.dblwr'  '#innodb_temp'   binlog.000002   ca-key.pem        client-key.pem   ibdata1     mysql.sock              private_key.pem   server-key.pem   undo_002
+'#ib_16384_1.dblwr'   auto.cnf        binlog.000003   ca.pem            devops           mysql       mysql_upgrade_history   public_key.pem    sys
+'#innodb_redo'        binlog.000001   binlog.index    client-cert.pem   ib_buffer_pool   mysql.ibd   performance_schema      server-cert.pem   undo_001
+
+root@ip-172-31-22-93:/var/lib/docker/volumes/mysql-data/_data# exit
+exit
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker ps -a
+CONTAINER ID   IMAGE                     COMMAND                  CREATED              STATUS                          PORTS                 NAMES
+e2be2388635a   two-tier-backend:latest   "python app.py"          About a minute ago   Exited (1) About a minute ago                         friendly_herschel
+a2bf47a55949   two-tier-backend:latest   "python app.py"          2 minutes ago        Exited (1) 2 minutes ago                              serene_wing
+7e8f0863b9c6   two-tier-backend:latest   "python app.py"          13 minutes ago       Exited (1) 13 minutes ago                             priceless_pascal
+8ea5b8845e54   two-tier-backend:latest   "python app.py"          24 hours ago         Exited (1) 24 hours ago                               beautiful_banach
+495981b28bd1   two-tier-backend:latest   "python app.py"          25 hours ago         Exited (1) 25 hours ago                               laughing_cray
+b750797cf83b   two-tier-backend:latest   "python app.py"          25 hours ago         Exited (1) 25 hours ago                               awesome_leavitt
+bc9932d3ea40   flask-app                 "python run.py"          8 days ago           Exited (128) 5 days ago                               tender_benz
+3b0e84c82055   java-app                  "java Main"              10 days ago          Exited (0) 10 days ago                                intelligent_mendeleev
+767ebed34426   java-app                  "java Main"              10 days ago          Exited (0) 10 days ago                                elated_raman
+12562c1b2557   986e4daea607              "java Main"              10 days ago          Exited (0) 10 days ago                                adoring_dewdney
+d1ed24ae614c   5568fddd4f66              "docker-entrypoint.s…"   10 days ago          Exited (255) 10 days ago        3306/tcp, 33060/tcp   mysql-container
+8a37b9ad6c5d   5568fddd4f66              "docker-entrypoint.s…"   11 days ago          Exited (255) 10 days ago        3306/tcp, 33060/tcp   pedantic_hawking
+0aad578c01db   5568fddd4f66              "docker-entrypoint.s…"   11 days ago          Exited (0) 11 days ago                                modest_yonath
+ac59ded2c7fd   5568fddd4f66              "docker-entrypoint.s…"   11 days ago          Exited (1) 11 days ago                                modest_robinson
+4cebcc75843e   hello-world               "/hello"                 11 days ago          Exited (0) 11 days ago                                brave_cori
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker restart a2bf47a55949
+a2bf47a55949
+
+
+                ++++++++++++++++++++DOCKER COMPOSE+++++++++++
+
+MODULE 8:-DOCKER COMPOSE:--docker compose command can be used to create multiple container via automation
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ rm -v docker-compose.yml
+removed 'docker-compose.yml'
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ vim docker-compose.yml
+
+
+version: "3.8"
+
+services:
+  mysql:
+    user: "${UID}:${GID}"
+    image: mysql:5.7
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: devops
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+      - ./message.sql:/docker-entrypoint-initdb.d/message.sql
+    networks:
+      - twotier
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  flask-app:
+    image: trainwithshubham/two-tier-flask-app:latest
+    container_name: flask-app
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: devops
+    depends_on:
+      - mysql
+    networks:
+      - twotier
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  twotier:
+~                                                                                                                                                                                                                ~                                                                                                                                                                                                                "docker-compose.yml" 48L, 1076B
+
+:wq
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ vim docker-compose.yml
+ [New] 42L, 621B written
+
+version: "3.8"
+
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: "devops"
+      MYSQL_ROOT_PASSWORD: "root"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - two-tier
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  flask:
+    build:
+      context: .
+    container_name: two-tier-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: devops
+    networks:
+      - two-tier
+    depends_on:
+      - mysql
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  mysql-data:
+
+networks:
+  two-tier:
+
+
+:wq
+
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ sudo apt-get install docker-compose-v2   >>>>>install docker-compose-v2
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ vim docker-compose.yml    >>>>>run multuiple container in onces time 
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker compose up
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker compose up -d     >>>>detech mode
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker system prune  >>>> (docker system prune) command can be used to to delete unnecessary image, network, which are not running
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker system prune  >>>>>
+
+WARNING! This will remove:
+  - all stopped containers
+  - all networks not used by at least one container
+  - all dangling images
+  - unused build cache
+
+Are you sure you want to continue? [y/N] y
+Deleted Containers:
+e2be2388635a04f01d47ab8c45852c8926f4d666e4c17bec29aefac2c1b4609a
+a2bf47a559491ac69658dab30a99953bfa49fe5719e461eb86cd0beef40c8c29
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker rmi 358a7e144fb0 21a08dba870e 9136262aca4f cfc4361f4874 fa262c3a6564 74cc54e27dc4 >>>>>>>>>>>>>>>(docker rmi images id) delete images one by one
+
+Untagged: two-tier-backend:latest
+Deleted: sha256:21a08dba870e8f9aed93d3bca63e511411ee434d47ef9c3265bbe5d889cacc1c
+Deleted: sha256:9ac24598e449bc3c3b0c3559a7fe5e532c6b5f21bd821765204fa6e593cd2c25
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker images -aq  >>>its shows all images id
+358a7e144fb0
+fa262c3a6564
+bea3dea87178
+16d93ae3411b
+264c9bdce361
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker rmi -f $(docker images -aq)  >>>>remove all images in one time
+
+Untagged: python:3.9-slim
+Untagged: python@sha256:e52ca5f579cc58fed41efcbb55a0ed5dccf6c7a156cba76acfb4ab42fc19dd00
+Deleted: sha256:bea3dea871787412b8fa17205b317e46dd3f37bdfb1952d6022290726219b9bc
+Untagged: python:3.7
+Untagged: python@sha256:eedf63967cdb57d8214db38ce21f105003ed4e4d0358f02bedc057341bcf92a0
+Deleted: sha256:16d93ae3411be3db255b6b52fdfc155a0dff0f697c2e4e3d862caf8d978830b2
+Deleted: sha256:30aa40cfcfad4b965cbc5919d97c12ebc649ae816ff99b0b8b38d5d061d8ed14
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker images    >>>shows all images
+
+REPOSITORY                 TAG       IMAGE ID       CREATED        SIZE
+two-tier-flask-app-flask   latest    358a7e144fb0   43 hours ago   391MB
+mysql                      latest    fa262c3a6564   2 months ago   797MB
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker ps -a   >>>>containers status check
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker compose down   >>>first stop container after that remove in one time
+
+WARN[0000] /home/ubuntu/projects/two-tier-flask-app/docker-compose.yml: `version` is obsolete
+[+] Running 3/3
+ ✔ Container two-tier-backend           Removed                                                                                                                                                             0.7s
+ ✔ Container mysql                      Removed                                                                                                                                                             1.6s
+ ✔ Network two-tier-flask-app_two-tier  Removed  
+
+CONTAINER ID   IMAGE                      COMMAND                  CREATED        STATUS                    PORTS                                                  NAMES
+61385083965a   two-tier-flask-app-flask   "python app.py"          22 hours ago   Up 22 hours (unhealthy)   0.0.0.0:5000->5000/tcp, :::5000->5000/tcp              two-tier-backend
+0776a73de3a3   mysql:latest               "docker-entrypoint.s…"   22 hours ago   Up 22 hours (healthy)     0.0.0.0:3306->3306/tcp, :::3306->3306/tcp, 33060/tcp   MySQL
+
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker rmi -f $(docker images -aq)    >>>>remove all images in one time
+
+Untagged: two-tier-flask-app-flask:latest
+Deleted: sha256:358a7e144fb05ac12abf06a46a3ebebc6fdd3268d00eb8c379fd4cf7e63d9ce3
+Untagged: mysql:latest
+Untagged: mysql@sha256:9b9d0aab4860798acff13d2a0ece3bc26639fe18b83fa5cd3e3d0e16b3ed05dd
+Deleted: sha256:fa262c3a6564b46bbfebf1994f935c67fb48640604bf0159fab1dbc2523620fc
+Deleted: sha256:3918b6023b572ae4a4d1b98b3b89e8136ad08b55e4b53d7e20c5bf516735dff2
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker images   >>>>show all images
+REPOSITORY   TAG       IMAGE ID   CREATED   SIZE
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker compose up -d --build    >>>>> jo images delete kar de hai un image ko forcefully vapas bulid karta hai
+
+WARN[0000] /home/ubuntu/projects/two-tier-flask-app/docker-compose.yml: `version` is obsolete
+[+] Running 9/111
+ ⠴ mysql [⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿] 234.3MB / 241.1MB Pulling                                                                                                                                                            12.5s
+   ✔ 804bb8ae89de Pull complete                                                                                                                                                                             4.1s
+   ✔ 1b515e7ceb69 Pull complete                                                                                                                                                                             4.1s
+   ✔ eaa11c0a9f08 Pull complete                                                                                                                                                                             4.1s
+   ✔ 8d18181893b8 Pull complete                                                                                                                                                                             4.5s
+   ✔ e0a910cc8604 Pull complete                                                                                                                                                                             4.5s
+   ✔ bc0c792ca096 Pull complete                                                                                                                                                                             4.5s
+   ✔ 8d73d2a73425 Pull complete                                                  
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker ps
+
+CONTAINER ID   IMAGE                      COMMAND                  CREATED         STATUS                     PORTS                                                  NAMES
+885c14238978   two-tier-flask-app-flask   "python app.py"          5 minutes ago   Up 5 minutes (unhealthy)   0.0.0.0:5000->5000/tcp, :::5000->5000/tcp              two-tier-backend
+044ce1aa4547   mysql:latest               "docker-entrypoint.s…"   5 minutes ago   Up 5 minutes (healthy)     0.0.0.0:3306->3306/tcp, :::3306->3306/tcp, 33060/tcp   MySQL
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker attach 885c14238978   >>>>container id attach
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker compose down  >>>>>container ko stop and remove karne k ley
+
+WARN[0000] /home/ubuntu/projects/two-tier-flask-app/docker-compose.yml: `version` is obsolete
+[+] Running 3/3
+ ✔ Container two-tier-backend           Removed                                                                                                                                                             0.0s
+ ✔ Container mysql                      Removed                                                                                                                                                             1.7s
+ ✔ Network two-tier-flask-app_two-tier  Removed  
+
+
++++++++++++++++++++++DOCKER REGISTRY+++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ubuntu@ip-172-31-22-93:~$ docker images
+REPOSITORY                 TAG       IMAGE ID       CREATED          SIZE
+two-tier-flask-app-flask   latest    2ad3aa6b0565   36 minutes ago   391MB
+mysql                      latest    fa262c3a6564   2 months ago     797MB
+
+
+ubuntu@ip-172-31-22-93:~$ docker login
+
+Authenticating with existing credentials...
+WARNING! Your password will be stored unencrypted in /home/ubuntu/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+
+Login Succeeded
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker image tag two-tier-flask-app-flask:latest satyendra841/two-tier-backend:latest   >>>image pr tag lagane k ley
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker images   >>>>>>>>>>>>>Satyendra name se ek new image ban gai hai
+
+REPOSITORY                      TAG       IMAGE ID       CREATED          SIZE
+two-tier-flask-app-flask        latest    2ad3aa6b0565   49 minutes ago   391MB
+satyendra841/two-tier-backend   latest    2ad3aa6b0565   49 minutes ago   391MB
+mysql                           latest    fa262c3a6564   2 months ago     797MB
+
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker push satyendra841/two-tier-backend:latest   >>>>images push on docker hub or registry
+
+The push refers to repository [docker.io/satyendra841/two-tier-backend]
+3718fa21bf36: Pushed
+364e6a7c1f03: Pushed
+1ab72749dfd8: Pushed
+9cc5e0cad990: Pushed
+5e59c9dc48be: Pushed
+9edab44fa783: Pushed
+0796a33961ef: Mounted from library/python
+04f6e4cfc28e: Mounted from library/python
+140ec0aa8af0: Mounted from library/python
+1287fbecdfcc: Mounted from library/python
+latest: digest: sha256:8f0eb701c821a7df464effa8a4369aa6cb5dc911c3b502f3ea028e67209ae73b size: 2416
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ vim docker-compose.yml
+
+version: "3.8"
+
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: "devops"
+      MYSQL_ROOT_PASSWORD: "root"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - two-tier
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  flask:
+    images: satyendra841/two-tier-backend:latest            >>>>>>>>>>>>>>>>>>images ap k account se download ho rhi hai
+    container_name: two-tier-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: devops
+    networks:
+      - two-tier
+    depends_on:
+      - mysql
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  mysql-data:
+
+networks:
+  two-tier:
+:wq
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker compose down
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker compose up    >>>>multiple container runs in one time
+
+ubuntu@ip-172-31-22-93:~/projects/two-tier-flask-app$ docker pull satyendra841/two-tier-backend:latest   >>>>pull image from docker hub
+
+latest: Pulling from satyendra841/two-tier-backend
+Digest: sha256:8f0eb701c821a7df464effa8a4369aa6cb5dc911c3b502f3ea028e67209ae73b
+Status: Image is up to date for satyendra841/two-tier-backend:latest
+docker.io/satyendra841/two-tier-backend:latest
+
+
+
++++++++MULTI-STAGE DOCKER BUILD>>>>>>>>>>>>> it reduce the application size 1gb to 142mb  (it compress the application size)
+
+link:-https://github.com/LondheShubham153/two-tier-flask-app/blob/master/Dockerfile-multistage
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ vim Dockerfile
+
+# Stage 1: Builder (1.04 GB)
+FROM python:3.7 AS builder
+
+WORKDIR /app
+
+# Copy only the requirements file first for better layer caching
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt
+
+# ----
+# Stage 2: Final Image (400 MB)
+FROM python:3.7-slim
+
+WORKDIR /app
+
+# Copy the installed dependencies from the builder stage
+COPY --from=builder /usr/local/lib/python3.7/site-packages/ /usr/local/lib/python3.7/site-packages/
+
+# Copy the rest of the application code
+COPY . .
+
+ENTRYPOINT ["python", "run.py"]
+
+
+:wq!
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker images
+REPOSITORY                      TAG        IMAGE ID       CREATED              SIZE
+flask-app-mini                  latest     f7e4baeb5a2d   About a minute ago   142MB        >>>image size reduce 1gb to 142MB
+<none>                          <none>     e595f01b0ec5   About a minute ago   1.01GB
+two-tier-flask-app-flask        latest     2ad3aa6b0565   7 days ago           391MB
+satyendra841/two-tier-backend   latest     2ad3aa6b0565   7 days ago           391MB
+mysql                           latest     fa262c3a6564   2 months ago         797MB
+python                          3.7-slim   a255ffcb469f   20 months ago        125MB
+python                          3.7        16d93ae3411b   20 months ago        994MB
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+10.Monitoring and logging in Docker
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker run -d -p 80:80 flask-app-mini:latest     >>>>>run mini app
+5d2b36b654066b917c36fe805545d0abae975bd89b62619a981f1eda1be5bb56
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$
+
+
+for check open browser 
+http://3.87.127.153:80                  >>>>output
+
+Hello Dosto, welcome to DevOps Zero To Hero (Junoon Batch 9)
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker ps
+CONTAINER ID   IMAGE                                  COMMAND                  CREATED         STATUS                   PORTS                                                  NAMES
+5d2b36b65406   flask-app-mini:latest                  "python run.py"          3 minutes ago   Up 3 minutes             0.0.0.0:80->80/tcp, :::80->80/tcp                      musing_grothendieck
+31a32d245d3e   satyendra841/two-tier-backend:latest   "python app.py"          7 days ago      Up 3 hours (unhealthy)   0.0.0.0:5000->5000/tcp, :::5000->5000/tcp              two-tier-backend
+8da1f6d1e938   mysql:latest                           "docker-entrypoint.s…"   7 days ago      Up 3 hours (healthy)     0.0.0.0:3306->3306/tcp, :::3306->3306/tcp, 33060/tcp   MySQL
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker logs 5d2b36b65406
+
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://172.17.0.2:80
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 103-879-014
+202.176.2.242 - - [03/Apr/2025 09:04:12] "GET / HTTP/1.1" 200 -
+202.176.2.242 - - [03/Apr/2025 09:04:12] "GET /favicon.ico HTTP/1.1" 404 -
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ docker logs 5d2b36b65406    >>>>>>>>>>>>check logs in container
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:80
+ * Running on http://172.17.0.2:80
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 103-879-014
+202.176.2.242 - - [03/Apr/2025 09:04:12] "GET / HTTP/1.1" 200 -
+202.176.2.242 - - [03/Apr/2025 09:04:12] "GET /favicon.ico HTTP/1.1" 404 -
+
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ nohup docker attach 5d2b36b65406 &     >>>>container k log ko kisi directory k under store kr dega
+[2] 43374
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ nohup docker attach 5d2b36b65406 &
+[1] 51875
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ nohup: ignoring input and appending output to 'nohup.out'
+
+[1]+  Exit 1                  nohup docker attach 5d2b36b65406
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ ls
+Dockerfile  Dockerfile-multi  README.md  app.py  nohup.out  requirements.txt  run.py
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ cat nohup.out     >>>see docker logs collect
+"docker attach" requires exactly 1 argument.
+See 'docker attach --help'.
+
+Usage:  docker attach [OPTIONS] CONTAINER
+
+Attach local standard input, output, and error streams to a running container
+You cannot attach to a stopped container, start it first
+You cannot attach to a stopped container, start it first
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+++++++++++++++++++++++++++DOCKER TRAINNING COMPLETED++++++++++++++++++++++++++++++++++++
+
+complete video docker 2 ghanta:49 min k hai
+
+++++++++++++++++++++++++++PROJECT++++++++++++++++++++++++++++++++
+++++++++++++++++project+++++++++++++++++++
+
+https://github.com/LondheShubham153  >>>devops project available in GitHub
+
+https://github.com/LondheShubham153/django-notes-app
++++++++++++++++++++++++++++++++++++++++++++++
+
+ubuntu@ip-172-31-22-93:~/projects$ git clone https://github.com/LondheShubham153/django-notes-app.git    >>>>
+Cloning into 'django-notes-app'...
+remote: Enumerating objects: 413, done.
+remote: Total 413 (delta 0), reused 0 (delta 0), pack-reused 413 (from 1)
+Receiving objects: 100% (413/413), 1.67 MiB | 22.27 MiB/s, done.
+Resolving deltas: 100% (119/119), done.
+
+ubuntu@ip-172-31-22-93:~/projects$ ls
+django-notes-app  flask-app-ecs  simple-java-docker  two-tier-flask-app
+ubuntu@ip-172-31-22-93:~/projects$ cd django-notes-app/
+
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$ vim Dockerfile
+
+FROM python:3.9
+
+WORKDIR /app/backend
+
+COPY requirements.txt /app/backend
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y gcc default-libmysqlclient-dev pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+
+# Install app dependencies
+RUN pip install mysqlclient
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . /app/backend
+
+EXPOSE 8000
+#RUN python manage.py migrate
+#RUN python manage.py makemigrations
+
+:wq
+
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$ docker build -t notes-app .   >>>>>>docker file se container banana hai notes-app name se
+
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  8.392MB
+Step 1/8 : FROM python:3.9
+3.9: Pulling from library/python
+7cd785773db4: Pull complete
+091eb8249475: Pull complete
+255774e0027b: Download complete
+353e14e5cc47: Download complete
+f6d72b00ae7c: Download complete
+6e02a90e58ae: Download complete
+f299e0671245: Download complete
+
+
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$vim docker-compose.yml     >>>>>>>>>>>>>make compose file
+
+version: "5.8"
+
+services:
+  nginx:
+    build: ./nginx
+    image: nginx
+    container_name: "nginx_cont"
+    ports:
+      - "80:80"
+    restart: always
+    depends_on:
+      - django_app
+    networks:
+      - notes-app-nw
+
+  django_app:
+    build:
+      context: .
+    image: django_app
+    container_name: "django_cont"
+    ports:
+      - "8000:8000"
+    command: sh -c "python manage.py migrate --noinput && gunicorn notesapp.wsgi --bind 0.0.0.0:8000"
+    env_file:
+      - ".env"
+    depends_on:
+      - db
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/admin || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - notes-app-nw
+
+  db:
+    image: mysql
+    container_name: "db_cont"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=test_db
+    volumes:
+      - ./data/mysql/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    networks:
+      - notes-app-nw
+
+networks:
+  notes-app-nw:
+
+:wq
+
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$ ls
+
+Dockerfile  Jenkinsfile  Procfile  README.md  api  db.sqlite3  docker-compose.yml  manage.py  mynotes  nginx  notesapp  requirements.txt  staticfiles
+
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$ cd nginx/
+
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$ rm -rf docker-compose.yml
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$
+ubuntu@ip-172-31-22-93:~/projects/django-notes-app$ vim docker-compose.yml
+
+version: "3.8"
+
+services:
+  nginx:
+    build:
+      context: ./nginx
+    container_name: nginx
+    ports:
+      - "890:80"
+    networks:
+      - notes-app
+    restart: always
+    depends_on:
+      - django
+
+  mysql:
+    image: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: test_db
+    volumes:
+      -mysql-data:/var/lib/mysql
+    networks:
+      - notes-app
+    restart: always
+
+   django:
+     build:
+       context: .
+     container_name: django_cont
+     command: sh -c "python manage.py migrate --no-input && gunicorn notesapp.wsgi --bind 0.0.0.0:8000"
+     ports:
+       - "8000:8000"
+     env_file:
+       - ".env"
+     restart: always
+     depends_on:
+       - mysql
+
+volumes:
+  mysql-data:
+
+
+networks:
+  notes-app:
+             
+:wq   (save)
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
