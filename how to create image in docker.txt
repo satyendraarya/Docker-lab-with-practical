@@ -1,0 +1,29 @@
+#pull a base image which gives all required tools and libraries
+FROM openjdk:17-jdk-alpine
+
+#create a folder where the app code will be stored
+WORKDIR /app
+
+#copy the source code from your HOST machine to your computer
+COPY src/Main.java /app/Main.java
+
+#compile the application code
+RUN javac Main.java
+
+#run the application
+CMD ["java" ,"Main"]
+
+
+python image:-
+
+ubuntu@ip-172-31-22-93:~/projects/flask-app-ecs$ vim Dockerfile   >>>make docker file
+
+FROM python:3.7    >>>>   leftout the base image from the internet ( jo developer 
+
+WORKDIR /app     >>>aap name k directory create kr lenge
+
+COPY . .     >>>>code ko copy kr lenge local se ya host machine se container k under
+
+RUN pip install -r requirements.txt    >>>>software ko install karne k ley us k command type kr denge
+
+ENTRYPOINT ["python","run.py" ]
